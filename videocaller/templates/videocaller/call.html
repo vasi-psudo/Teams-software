@@ -1,0 +1,78 @@
+{% extends 'videocaller/base.html' %}
+{% load static %}
+
+{% block title %}Meeting - Teams Clone{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* Override base body margin/padding if needed */
+    .call-container {
+        display: flex;
+        height: calc(100vh - 60px); /* subtract navbar height */
+        width: 100vw;
+        overflow: hidden;
+        background: #0a0a0a;
+    }
+    /* The rest of your call CSS stays as is */
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="call-container">
+  <!-- ===== SIDEBAR ===== -->
+<div class="sidebar bg-light p-3 d-flex flex-column" style="width:250px; border-right:1px solid #dee2e6;">
+    
+    <!-- Meeting Info - Black text -->
+    <h5 style="color:#000 !important; font-weight:600;">📹 Meeting Info</h5>
+    
+    <!-- Meeting Link Input -->
+    <div class="input-group mb-2">
+        <input type="text" id="roomLink" class="form-control form-control-sm" 
+               value="{{ meeting_url }}" readonly
+               style="color:#000 !important; background:#fff !important; font-size:0.85rem; border:1px solid #ced4da;">
+    </div>
+    
+    <!-- COPY FOR PC -->
+    <button id="copyPcBtn" class="btn btn-outline-secondary w-100 mb-2" 
+            style="border-radius:6px; font-weight:500; padding:8px; border:1px solid #ced4da;">
+        💻 Copy for PC
+    </button>
+    
+    <!-- COPY FOR MOBILE -->
+    <button id="copyMobileBtn" class="btn btn-primary w-100" 
+            style="background:#4f7cff; border:none; color:#fff; border-radius:6px; font-weight:500; padding:12px; font-size:1rem;">
+        📱 Copy for Mobile
+    </button>
+    
+    <p class="small text-muted mt-2" style="color:#6c757d !important;">Share this link to invite others.</p>
+    <hr>
+    
+    <!-- Call Controls -->
+    <div class="mt-auto">
+        <button id="startCall" class="btn btn-primary w-100 mb-2" style="background:#4f7cff; border:none; border-radius:8px; padding:10px;">
+            📞 Start Call
+        </button>
+        <button id="hangup" class="btn btn-danger w-100" style="border-radius:8px; padding:10px;">
+            ❌ Hang Up
+        </button>
+    </div>
+</div>
+    <!-- Video Grid -->
+    <div class="main-video flex-grow-1 bg-dark p-3">
+        <div class="video-grid" id="videoGrid">
+            <div class="video-tile" id="localTile">
+                <video id="localVideo" autoplay muted playsinline></video>
+                <div class="participant-name">You</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile toggle button (optional, if you want) -->
+<button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+
+<script>
+    window.roomName = "{{ room_name|escapejs }}";
+</script>
+<script src="{% static 'videocaller/js/call.js' %}"></script>
+{% endblock %}

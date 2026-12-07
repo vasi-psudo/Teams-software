@@ -1,0 +1,288 @@
+/* ---------- Reset & Base ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: #0a0a0a;
+    color: #fff;
+}
+
+/* ---------- Container ---------- */
+.call-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background: #0a0a0a;
+}
+
+/* ---------- Sidebar (floating panel) ---------- */
+.sidebar {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 260px;
+    background: rgba(20, 20, 30, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    z-index: 100;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.sidebar h5 {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    color: #fff;
+    letter-spacing: -0.3px;
+}
+
+.sidebar .input-group {
+    background: rgba(255,255,255,0.06);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+.sidebar .form-control {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 0.85rem;
+    padding: 8px 12px;
+}
+.sidebar .form-control:focus {
+    box-shadow: none;
+    background: rgba(255,255,255,0.05);
+}
+
+.sidebar .btn-outline-secondary,
+.sidebar .btn-outline-primary {
+    border: none;
+    background: rgba(255,255,255,0.05);
+    color: #aaa;
+    padding: 6px 14px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.8rem;
+    transition: 0.2s;
+}
+.sidebar .btn-outline-secondary:hover,
+.sidebar .btn-outline-primary:hover {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+}
+
+.sidebar .small {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.75rem;
+}
+
+.sidebar hr {
+    border-color: rgba(255,255,255,0.06);
+    margin: 16px 0;
+}
+
+.sidebar .btn-primary {
+    background: #4f7cff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+.sidebar .btn-primary:hover {
+    background: #6b92ff;
+    transform: scale(1.02);
+}
+
+.sidebar .btn-danger {
+    background: #ff4757;
+    border: none;
+    border-radius: 12px;
+    padding: 10px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+.sidebar .btn-danger:hover {
+    background: #ff6b7a;
+    transform: scale(1.02);
+}
+
+/* ---------- Video Grid ---------- */
+.main-video {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #0a0a0a;
+}
+
+.video-grid {
+    display: grid;
+    gap: 16px;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-items: center;
+}
+
+.video-tile {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #1a1a1e;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    transition: transform 0.2s ease;
+}
+
+.video-tile video {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    background: #111;
+    display: block;
+}
+
+.participant-name {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: 0.3px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ---------- Mobile toggle button ---------- */
+.sidebar-toggle {
+    display: none;
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 101;
+    background: rgba(20,20,30,0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.4rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    cursor: pointer;
+    transition: 0.2s;
+}
+.sidebar-toggle:hover {
+    transform: scale(1.05);
+    background: rgba(30,30,40,0.9);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .sidebar {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+        border-radius: 16px;
+        padding: 16px;
+        transform: translateY(-120%);
+        opacity: 0;
+        pointer-events: none;
+    }
+    .sidebar.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: all;
+    }
+
+    .sidebar-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .video-grid {
+        gap: 8px;
+        padding: 8px;
+    }
+    .video-tile {
+        border-radius: 12px;
+    }
+    .participant-name {
+        font-size: 0.65rem;
+        bottom: 10px;
+        left: 10px;
+        padding: 4px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .video-grid {
+        gap: 4px;
+    }
+    .sidebar {
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+    .sidebar h5 {
+        font-size: 1rem;
+    }
+}
+/* Navbar overrides – already handled in base.html, but ensure primary color */
+.btn-primary {
+    background-color: #4f7cff !important;
+    border-color: #4f7cff !important;
+}
+.btn-primary:hover {
+    background-color: #6b92ff !important;
+    border-color: #6b92ff !important;
+}
+
+/* Call page – adjust height to account for navbar */
+.call-container {
+    height: calc(100vh - 60px); /* 60px is typical navbar height */
+}
+
+/* On mobile, the sidebar toggle should still work */
+.sidebar-toggle {
+    display: none; /* will be shown on mobile via media query in style.css */
+}
+
+/* Ensure sidebar does not overlap navbar on mobile */
+@media (max-width: 768px) {
+    .sidebar {
+        top: 70px; /* below navbar */
+        max-height: calc(100vh - 80px);
+    }
+}
+
+/* Sidebar - force black text */
+.sidebar h5 {
+    color: #000 !important;
+}
+#roomLink {
+    color: #000 !important;
+    background: #fff !important;
+}
+.sidebar .text-muted {
+    color: #6c757d !important;
+}
